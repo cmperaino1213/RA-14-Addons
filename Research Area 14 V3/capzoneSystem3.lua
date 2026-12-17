@@ -60,18 +60,18 @@ local friendlyTeams = {
     "Security Corps",
     "Tactical Intervention Unit",
     "Iron Fist",
-    "The Crazies",
-    "The Armed Gentlemen",
-    "Nothing To See Here",
-    "Department of Operations"
+    "Game Wardens",
+    "The Watchmen",
+    "Off The Record",
+    "Intelligence Operations Bureau"
 }
 
 local hostileTeams = {
-    "The Red Wolves",
-    "The Wolves Claws",
-    "The Wolves Hunt",
-    "The Wolves Shadows",
-    "The Wolves Eyes"
+    "The Directive",
+    "Legio Cruenta",
+    "Ichrous",
+    "Aegis Vanguard",
+    "Intelligentia Occulta"
 }
 
 local spawns = {

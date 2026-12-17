@@ -1,12 +1,7 @@
 -- Made by cmperaino1213 :heart:
 -- TS Gear Giver
 
-local authedTeams = {
-    "Class - D"
-}
-
 local function giveTools (player,part)
-
     if part == "TSOPTools" then
     -- if they interacted with the outpost part then give them the morph gear stuff
     runCommand("hat " .. player .. " vest,visor")
@@ -56,15 +51,6 @@ local function giveTools (player,part)
     end
 end
 
-local function checkAuth(player,teamName)
-    for _, team in pairs(authedTeams) do 
-        if teamName == team then
-            return true
-        end
-    end
-    return false
-end
-
 event("interaction", function(Data)
 -- The player
 local player = Data.Value[1]
@@ -73,12 +59,8 @@ local interaction = Data.Value[2]
 -- What team they are on
 local teamName = getTeam(player)
     
-    if interaction == "TSOPTools" or interaction == "TSRWTools" then
-    -- If they interact with TSOPTools or TSRWTools then check if they are authed
-    local authed = checkAuth(player,teamName)
-        if authed then
-        -- If they are authed then run the giveTools function
+    if interaction == "TSOPTools" or interaction == "TSRWTools" and teamName == "Class - D" then
+    -- If they interact with TSOPTools or TSRWTools and are on class D then give them tools
     giveTools(player,interaction)
-        end
     end
 end)

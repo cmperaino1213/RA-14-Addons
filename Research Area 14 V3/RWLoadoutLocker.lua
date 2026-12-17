@@ -81,8 +81,8 @@ local interaction = data.Value[2]
 -- checks the players team
 local teamName = getTeam(player)
 
--- if the player interacts with the SCLoadoutLockerPart and are on SC then
-    if interaction == "RWLoadoutLocker" and teamName == "The Red Wolves" then
+-- if the player interacts with the RWLoadoutLockerPart and are on RW then
+    if interaction == "RWLoadoutLocker" and teamName == "The Directive" then
         if playerData[player] == nil then 
             playerData[player] = {
             selectedLoadout = 0,
@@ -104,8 +104,8 @@ local player = data.Value
 -- checks team
 local teamName = getTeam(player)
 
--- if player is on SC then wait 1 second and give them the loadout
-    if teamName == "The Red Wolves" then
+-- if player is on RW then wait 1 second and give them the loadout
+    if teamName == "The Directive" then
     task.wait(1)
         if playerData[player] ~= nil then
         giveLoadout(player,playerData[player].choice)

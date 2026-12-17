@@ -7,23 +7,23 @@ local MCRank = "0"
 local blacklistedTeams = {
     "Security Corps",
     "Iron Fist",
-    "The Crazies",
-    "The Armed Gentlemen",
-    "Nothing To See Here",
+    "Game Wardens",
+    "The Watchmen",
+    "Off The Record",
     "Tactical Intervention Unit",
     "Class - D",
-    "Department of Operations",
-    "The Red Wolves",
-    "The Wolves Claws", 
-    "The Wolves Eyes",
-    "The Wolves Hunt",
-    "The Wolves Shadows"
+    "Intelligence Operations Bureau",
+    "The Directive",
+    "Legio Cruenta", 
+    "Intelligentia Occulta",
+    "Ichrous",
+    "Aegis Vanguard"
 }
 local departments = {
-    "Engineering Department",
-    "Regulations Department",
-    "Liaison Ancillary",
-    "Innovation Department"
+    "Logistics and Engineering Service",
+    "Monarch Human Services",
+    "The Liaison Ancillary",
+    "Research Institute"
 }
 
 local function checkAuth(player)
@@ -57,16 +57,16 @@ local authed, departmental, teamName = checkAuth(player)
         if MCRank == 3 and not departmental then
             -- if they are CD and not on a departmental team then give them a L0 card
                 giveTool(player, "L0 Keycard")
-        elseif MCRank == 3 and departmental and teamName ~= "Regulations Department" and teamName ~= "Liaison Ancillary" then
+        elseif MCRank == 3 and departmental and teamName ~= "Monarch Human Services" and teamName ~= "The Liaison Ancillary" then
             -- elseif they are CD and on a departmental team and not on RD and TLA then give them a L1 card
                 giveTool(player, "L1 Keycard")
-        elseif MCRank == 4 and teamName ~= "Regulations Department" and teamName ~= "Liaison Ancillary" then
+        elseif MCRank == 4 and teamName ~= "Monarch Human Services" and teamName ~= "The Liaison Ancillary" then
             -- elseif they are CC and not on RD and TLA then give them a L1 card
                 giveTool(player, "L1 Keycard")
-        elseif MCRank <= 4 and MCRank >= 3 and teamName == "Regulations Department" then
+        elseif MCRank <= 4 and MCRank >= 3 and teamName == "Monarch Human Services" then
             -- elseif they are CD-CC and on RD then give them a L2 card
                 giveTool(player, "L2 Keycard")
-        elseif MCRank <= 4 and MCRank >= 3 and teamName == "Liaison Ancillary" then
+        elseif MCRank <= 4 and MCRank >= 3 and teamName == "The Liaison Ancillary" then
             -- elseif they are CD-CC and on TLA then give them a L2 card
                 giveTool(player, "L2 Keycard")
         elseif MCRank == 5 then
@@ -101,7 +101,7 @@ local authed, departmental, teamName = checkAuth(player)
 				task.wait(1)
                 removeTool(player, "L2 Keycard")
             end
-            elseif teamName == "The Red Wolves" then
+            elseif teamName == "The Directive" then
             -- if they are on SC or RW then
             if MCRank == 5 then
                 -- if they are CB then give them a L2 card
@@ -121,7 +121,7 @@ local authed, departmental, teamName = checkAuth(player)
 				task.wait(1)
                 removeTool(player, "L1 Keycard")
             end
-         elseif teamName == "Iron Fist" or teamName == "The Crazies" or teamName == "The Armed Gentlemen" or teamName == "Tactical Intervention Unit" then
+         elseif teamName == "Iron Fist" or teamName == "Game Wardens" or teamName == "The Watchmen" or teamName == "Tactical Intervention Unit" then
             -- elseif they are on IF or TC or TAG or TIU then
             if MCRank == 7 then
             -- if they are a CO then give them a L4 card
@@ -135,8 +135,8 @@ local authed, departmental, teamName = checkAuth(player)
 				task.wait(1)
                 removeTool(player, "L3 Keycard")
             end
-        elseif teamName == "The Wolves Claws" or teamName == "The Wolves Hunt" or teamName == "The Wolves Shadows" or teamName == "The Wolves Eyes" then
-            -- elseif they are on the wolves claws or the wolves hunt or the wolve sshadows or the wolves eyes then
+        elseif teamName == "Legio Cruenta" or teamName == "Ichrous" or teamName == "Aegis Vanguard" or teamName == "Intelligentia Occulta" then
+            -- elseif they are on Legio Cruenta or Ichrous or the wolve sshadows or Intelligentia Occulta then
             if MCRank == 6 then
             -- if they are CA then give them a L3 card
                 giveTool(player, "L3 Keycard")
@@ -152,7 +152,7 @@ local authed, departmental, teamName = checkAuth(player)
 				task.wait(1)
                 removeTool(player, "L2 Keycard")
             end
-        elseif teamName == "Department of Operations" or teamName == "Nothing To See Here" then
+        elseif teamName == "Intelligence Operations Bureau" or teamName == "Off The Record" then
             if MCRank >= 8 then
             -- if they are CX+ then give them an O5 card and remove the L4 card
                 giveTool(player, "O5 Keycard")

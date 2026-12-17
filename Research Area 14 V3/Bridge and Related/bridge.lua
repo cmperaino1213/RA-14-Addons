@@ -40,24 +40,6 @@ local Webhook = "https://discord.com/api/webhooks/1470183942035603601/po461XMcDK
     end
 end)
 
-signalReceived("chatlogs",  function(Data)
-local Action = Data.Action
-local Time = Data.Time
-local Message = Data.Message
-
-local Webhook = "https://discord.com/api/webhooks/1470183998201401539/j58_UlHX6-JL86AiQMo0MvCiXBm_gDsu4copNRv9mBdwv7k6YDpy3JWjwLzNcWw2lKY3"
-
-    if Action == "Log" then
-    Message = Time .. "  [INFO] Chatlogger started"
-    sendWebhook(Message, Webhook)
-    elseif Action == "Chatted" then
-        sendWebhook(Message,Webhook)
-    elseif Action == "Command" then
-        local cmdwebh = "https://discord.com/api/webhooks/1407482584329359460/_7btgQE_lDS5BSJ7ym-ile2EgjlEmv6vXVrqxji41QuSU53j9GOMmlo3GJu01AQwQ3fT"
-        sendWebhook(Message,cmdwebh)
-    end
-end)
-
 signalReceived("VIPLog", function(Data)
 local Action = Data.Action
 local Message = Data.Message
