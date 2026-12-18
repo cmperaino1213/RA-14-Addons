@@ -26,6 +26,7 @@ local capzones = {
             distress = false,
             recapped = true,
             underAttack = false,
+            recapping = false
         }
     }, 
     S1 = {
@@ -40,6 +41,7 @@ local capzones = {
             distress = false,
             recapped = true,
             underAttack = false,
+            recapping = false
         }
     },
     TSZ = {
@@ -54,6 +56,7 @@ local capzones = {
             distress = false,
             recapped = true,
             underAttack = false,
+            recapping = false
         }
     }
 }
@@ -402,13 +405,14 @@ local function updateAlarms()
         sendWebhook("Recapped", "EA was recapped. Points: " .. capzones.EA.capPoints .. " | The Directive: " .. capzones.EA.hostilesInCap .. " | Security Corps: " .. capzones.EA.friendliesInCap)
         capzones.EA.oldAlarms.recapped = true
     end
-    if capzones.EA.capPoints >= 1 and not capzones.EA.oldAlarms.underAttack then
+    if capzones.EA.capPoints >= 1 and capzones.EA.hostilesInCap > capzones.EA.friendliesInCap and not capzones.EA.oldAlarms.underAttack then
         -- if EA cap points are above 1 and it isnt an old alarm then
         runCommand("play 9144625303")
         runCommand("delay 5.8 play 9144640726")
         sendDebugWebhook("Attacking","EA is under attack. Points: " .. capzones.EA.capPoints .. " | The Directive: " .. capzones.EA.hostilesInCap .. " | Security Corps: " .. capzones.EA.friendliesInCap)
         sendWebhook("Attacking","EA is under attack. Points: " .. capzones.EA.capPoints .. " | The Directive: " .. capzones.EA.hostilesInCap .. " | Security Corps: " .. capzones.EA.friendliesInCap)
         capzones.EA.oldAlarms.underAttack = true
+        capzones.EA.oldAlarms.recapping = false
     end
 -- TSZ
     if capzones.TSZ.capPoints == 200 and not capzones.TSZ.oldAlarms.distress then
@@ -429,13 +433,14 @@ local function updateAlarms()
         sendWebhook("Recapped","TSZ was recapped. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
         capzones.TSZ.oldAlarms.recapped = true
     end
-    if capzones.TSZ.capPoints >= 1 and not capzones.TSZ.oldAlarms.underAttack then
+    if capzones.TSZ.capPoints >= 1 and capzones.TSZ.hostilesInCap > capzones.TSZ.friendliesInCap and not capzones.TSZ.oldAlarms.underAttack then
         -- if TSZ cap points are above 1 and it isnt an old alarm then
         runCommand("play 9144625303")
         runCommand("delay 5.8 play 9144640726")
         sendDebugWebhook("Attacking","TSZ is under attack. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
         sendWebhook("Attacking","TSZ is under attack. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
         capzones.TSZ.oldAlarms.underAttack = true
+        capzones.TSZ.oldAlarms.recapping = false
     end
 -- S1
     if capzones.S1.capPoints == 200 and not capzones.S1.oldAlarms.distress then
@@ -454,18 +459,33 @@ local function updateAlarms()
         sendWebhook("Recapped","Sector 1 was recapped. Points: " .. capzones.S1.capPoints .. " | The Directive: " .. capzones.S1.hostilesInCap .. " | Security Corps: " .. capzones.S1.friendliesInCap)
         capzones.S1.oldAlarms.recapped = true
     end
-    if capzones.S1.capPoints >= 1 and not capzones.S1.oldAlarms.underAttack then
+    if capzones.S1.capPoints >= 1 and capzones.S1.hostilesInCap > capzones.S1.friendliesInCap and not capzones.S1.oldAlarms.underAttack then
         -- if S1 cap points are above 1 and it isnt an old alarm then
         runCommand("play 9144625303")
         runCommand("delay 5.8 play 9144640726")
         sendDebugWebhook("Attacking", "Sector 1 is under attack. Points: " .. capzones.S1.capPoints .. " | The Directive: " .. capzones.S1.hostilesInCap .. " | Security Corps: " .. capzones.S1.friendliesInCap)
         sendWebhook("Attacking", "Sector 1 is under attack. Points: " .. capzones.S1.capPoints .. " | The Directive: " .. capzones.S1.hostilesInCap .. " | Security Corps: " .. capzones.S1.friendliesInCap)
         capzones.S1.oldAlarms.underAttack = true
+        capzones.S1.oldAlarms.recapping = false
     end
     -- recapping webhooks
-    if capzones.S1.hostilesInCap < capzones.S1.friendliesInCap and capzones.S1.capPoints >= 1 then
-        sendDebugWebhook()
-        sendWebhook()
+    if capzones.S1.hostilesInCap < capzones.S1.friendliesInCap and capzones.S1.capPoints >= 1 and not capzones.S1.oldAlarms.recapping then
+        sendDebugWebhook("Recapping", "Sector 1 is being recaptured. Points: " .. capzones.S1.capPoints .. " | The Directive: " .. capzones.S1.hostilesInCap .. " | Security Corps: " .. capzones.S1.friendliesInCap)
+        sendWebhook("Recapping", "Sector 1 is being recaptured. Points: " .. capzones.S1.capPoints .. " | The Directive: " .. capzones.S1.hostilesInCap .. " | Security Corps: " .. capzones.S1.friendliesInCap)
+        capzones.S1.oldAlarms.underAttack = false
+        capzones.S1.oldAlarms.recapping = true
+    end
+    if capzones.S1.hostilesInCap < capzones.TSZ.friendliesInCap and capzones.TSZ.capPoints >= 1 and not capzones.TSZ.oldAlarms.recapping then
+        sendDebugWebhook("Recapping", "The Test Subject Zone is being recaptured. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
+        sendWebhook("Recapping", "The Test Subject Zone is being recaptured. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
+        capzones.TSZ.oldAlarms.underAttack = false
+        capzones.TSZ.oldAlarms.recapping = true
+    end
+    if capzones.EA.hostilesInCap < capzones.EA.friendliesInCap and capzones.EA.capPoints >= 1 and not capzones.EA.oldAlarms.recapping then
+        sendDebugWebhook("Recapping", "The Entity Area is being recaptured. Points: " .. capzones.EA.capPoints .. " | The Directive: " .. capzones.EA.hostilesInCap .. " | Security Corps: " .. capzones.EA.friendliesInCap)
+        sendWebhook("Recapping", "The Entity Area is being recaptured. Points: " .. capzones.EA.capPoints .. " | The Directive: " .. capzones.EA.hostilesInCap .. " | Security Corps: " .. capzones.EA.friendliesInCap)
+        capzones.EA.oldAlarms.underAttack = false
+        capzones.EA.oldAlarms.recapping = true
     end
 end
 
@@ -548,24 +568,13 @@ while true do
         end
         if not hostIngameAlert.ingame then
             print("Host Ingame")
-            local time = os.date("[%Y-%m-%d %H:%M:%S]")
-            signal("cDebug",{
-                Action = "Host Joined",
-                Time = time,
-                Message = "The Host, " .. hostName .. " has joined."
-            })
+            sendDebugWebhook("Joined","The Host " .. hostName .. " has joined the game.")
             hostIngameAlert.ingame = true
         end
     elseif not hostIngame then
         resetCaps()
         if not hostIngameAlert.outOfGame then
-            local time = os.date("[%Y-%m-%d %H:%M:%S]")
-            print("Host Not Ingame")
-            signal("cDebug",{
-                Action = "Host Left",
-                Time = time,
-                Message = "The Host, " .. hostName .. " has left."
-            })
+            sendDebugWebhook("Left","The Host " .. hostName .. " has left the game.")
             hostIngameAlert.outOfGame = true
         end
         task.wait(5)
