@@ -131,18 +131,18 @@ local spawns = {
 local function sendDebugWebhook(action,message)
     local time = os.date("[%Y-%m-%d %H:%M:%S]")
     signal("cDebug",{
-        Action = action
-        Time = time
-        Message = message
+        Action = action,
+        Time = time,
+        Message = message,
     })
 end
 
 local function sendWebhook(action,message)
     local time = os.date("[%Y-%m-%d %H:%M:%S]")
     signal("capzones",{
-        Action = action
-        Time = time
-        Message = message
+        Action = action,
+        Time = time,
+        Message = message,
     })
 end
 
@@ -378,11 +378,6 @@ local function updateAlarms()
                 capzone.oldAlarms.underAttack = false
             end
         end
-        if capzone.capPoints >= 100 then
-            capzone.oldAlarms.moveSpawnA = false
-        elseif capzone.capPoints <= 99 then
-            capzone.oldAlarms.moveSpawnB = false
-        end
         if capzone.capPoints >= 1 then
             capzone.oldAlarms.recapped = false
         end
@@ -429,7 +424,7 @@ local function updateAlarms()
         runCommand("play 9144625303")
         runCommand("delay 5.8 play 4913624102")
         runCommand("delay 20 riot end")
-        sendDebugWebhook("Recapped",)"TSZ was recapped. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap
+        sendDebugWebhook("Recapped","TSZ was recapped. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
         sendWebhook("Recapped","TSZ was recapped. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
         capzones.TSZ.oldAlarms.recapped = true
     end
@@ -475,7 +470,7 @@ local function updateAlarms()
         capzones.S1.oldAlarms.underAttack = false
         capzones.S1.oldAlarms.recapping = true
     end
-    if capzones.S1.hostilesInCap < capzones.TSZ.friendliesInCap and capzones.TSZ.capPoints >= 1 and not capzones.TSZ.oldAlarms.recapping then
+    if capzones.TSZ.hostilesInCap < capzones.TSZ.friendliesInCap and capzones.TSZ.capPoints >= 1 and not capzones.TSZ.oldAlarms.recapping then
         sendDebugWebhook("Recapping", "The Test Subject Zone is being recaptured. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
         sendWebhook("Recapping", "The Test Subject Zone is being recaptured. Points: " .. capzones.TSZ.capPoints .. " | The Directive: " .. capzones.TSZ.hostilesInCap .. " | Security Corps: " .. capzones.TSZ.friendliesInCap)
         capzones.TSZ.oldAlarms.underAttack = false
@@ -529,8 +524,6 @@ local function resetCaps()
     capzone.oldAlarms.distress = false
     capzone.oldAlarms.underAttack = false
     capzone.oldAlarms.recapped = true
-    capzone.oldAlarms.moveSpawnA = true
-    capzone.oldAlarms.moveSpawnB = false
     end
     capActive = false
     -- Reset signs
