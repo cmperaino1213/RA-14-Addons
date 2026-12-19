@@ -128,23 +128,23 @@ local spawns = {
     }
 }
 
-local function sendDebugWebhook(action,message){
+local function sendDebugWebhook(action,message)
     local time = os.date("[%Y-%m-%d %H:%M:%S]")
     signal("cDebug",{
         Action = action
         Time = time
         Message = message
     })
-}
+end
 
-local function sendWebhook(action,message){
+local function sendWebhook(action,message)
     local time = os.date("[%Y-%m-%d %H:%M:%S]")
     signal("capzones",{
         Action = action
         Time = time
         Message = message
     })
-}
+end
 
 local function clamp(initial,min,max)
     if initial > max then
