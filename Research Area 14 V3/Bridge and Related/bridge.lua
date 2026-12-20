@@ -13,33 +13,6 @@ local function sendEmbed(content,webhook)
     http(webhook,"post",{["Content-Type"] = "application/json"},content)
 end
 
-signalReceived("joinlogs",  function(Data)
--- What the player did
-local Action = Data.Action
--- Player
-local Player = Data.Player
--- Time of sent
-local Time = Data.Time
-local content = ""
--- Webhook to send to
-local Webhook = "https://discord.com/api/webhooks/1470183942035603601/po461XMcDKgX5Q9DpKhHIUtic_dTpzBvKgQtqkgkuR28hZQYJ-AEoK92Ysrrjn7nFNjS"
-
-
-    if Action == "Joined" then
-        -- If the action was joined, then send a webhook.
-    content = Time .. " [JOINED] " .. Player
-    sendWebhook(content,Webhook)
-    elseif Action == "Left" then
-    -- If the action was left, then send a webhook.
-    content = Time .. " [LEFT] " .. Player
-    sendWebhook(content,Webhook)
-    elseif Action == "Log" then
-    -- If the action was log, then send a webhook.
-    content = Time .. "  [INFO] Join/Leavelog Started"
-    sendWebhook(content,Webhook)
-    end
-end)
-
 signalReceived("VIPLog", function(Data)
 local Action = Data.Action
 local Message = Data.Message

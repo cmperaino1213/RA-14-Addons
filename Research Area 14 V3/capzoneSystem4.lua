@@ -133,7 +133,7 @@ local function sendDebugWebhook(action,message)
     signal("cDebug",{
         Action = action,
         Time = time,
-        Message = message,
+        Message = message
     })
 end
 
@@ -142,7 +142,7 @@ local function sendWebhook(action,message)
     signal("capzones",{
         Action = action,
         Time = time,
-        Message = message,
+        Message = message
     })
 end
 
@@ -268,19 +268,6 @@ local function updateCaps()
         capzone.capActive = false
         end
     end
-    -- update EA signs
-    setSignText("EACapSign1", capzones.EA.capPoints)
-    setSignText("EACapSign2", capzones.EA.capPoints)
-    setSignText("EACapSign3", capzones.EA.capPoints)
-    setSignText("EACapSign4", capzones.EA.capPoints)
-    -- update S1 signs
-    setSignText("S1CapSign1", capzones.S1.capPoints)
-    setSignText("S1CapSign2", capzones.S1.capPoints)
-    setSignText("S1CapSign3", capzones.S1.capPoints)
-    setSignText("S1CapSign4", capzones.S1.capPoints)
-    -- update TSZ signs
-    setSignText("TSZCapSign1", capzones.TSZ.capPoints)
-    setSignText("TSZCapSign2", capzones.TSZ.capPoints)
     -- if any caps are active then turn cap active on
     if capzones.EA.capActive or capzones.S1.capActive or capzones.TSZ.capActive then
         capActive = true
@@ -526,20 +513,6 @@ local function resetCaps()
     capzone.oldAlarms.recapped = true
     end
     capActive = false
-    -- Reset signs
-    -- EA
-    setSignText("EACapSign1", capzones.EA.capPoints)
-    setSignText("EACapSign2", capzones.EA.capPoints)
-    setSignText("EACapSign3", capzones.EA.capPoints)
-    setSignText("EACapSign4", capzones.EA.capPoints)
-    -- S1
-    setSignText("S1CapSign1", capzones.S1.capPoints)
-    setSignText("S1CapSign2", capzones.S1.capPoints)
-    setSignText("S1CapSign3", capzones.S1.capPoints)
-    setSignText("S1CapSign4", capzones.S1.capPoints)
-    -- TSZ
-    setSignText("TSZCapSign1", capzones.TSZ.capPoints)
-    setSignText("TSZCapSign2", capzones.TSZ.capPoints)
     -- Reset spawns
     updateSpawns()
 end
