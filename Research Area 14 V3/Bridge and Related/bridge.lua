@@ -54,7 +54,7 @@ local Time = Data.Time
 local Message = Data.Message
 local Role = "<@&>"
 local Webhook = "https://discord.com/api/webhooks/1562814877616316500/1-wX8XIMrF8RJ4yu3jrOXoCKmrLsgryCkfHW43pW_J-Mj-t4-eXGBurx8eabmjA7VNOG"
-
-sendWebhook(Time .. " [" .. Action .. "] " .. Message .. " " .. Role)
+Message = Time .. " [" .. Action .. "] " .. Message .. " " .. Role
+sendWebhook(Message,Webhook)
 
 end)
